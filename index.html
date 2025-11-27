@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Website Kawan</title>
+    <link rel="icon" type="image/x-icon" href="style/Icon.jpg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <style>
+      /* (existing styles kept, minor additions for premium UI) */
+      .vertical-menu {
+        width: 200px;
+      }
+      .vertical-menu a {
+        background-color: #eee;
+        color: black;
+        display: block;
+        padding: 12px;
+        text-decoration: none;
+      }
+      .vertical-menu a:hover {
+        background-color: #ccc;
+      }
+      .vertical-menu a.active {
+        background-color: #717171;
+        color: white;
+      }
+
+      #calendar {
+        max-width: 900px;
+        margin-top: 12px;
+      }
+
+      .header {
+        background: linear-gradient(to bottom, #287bff, #3a7bd5, #75b4ff);
+        padding: 30px 20px;
+        color: white;
+        position: relative;
+      }
+      .header::after {
+        content: "";
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 110px;
+        background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'><path fill='%23ffffff' fill-opacity='1' d='M0,256 C120,230 260,160 400,150 C540,140 680,200 820,210 C960,220 1100,160 1220,120 C1340,80 1440,70 1440,70 L1440,320 L0,320 Z'/></svg>");
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+      .header-content {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .header-text p {
+        margin: 0;
+        font-size: 15px;
+      }
+      .logo-kawan {
+        width: 55px;
+        height: 55px;
+        border-radius: 10px;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, Arial, sans-serif;
+        background-image: url("style/kawung.jpeg");
+        background-size: cover;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        color: #222;
+        position: relative;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 180px;
+        background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'><path fill='%231e4d9b' fill-opacity='0.25' d='M0,224 C120,210 260,170 400,160 C540,150 680,190 820,200 C960,210 1100,170 1220,130 C1340,90 1440,70 1440,70 L1440,320 L0,320 Z'/></svg>");
+        background-size: cover;
+        background-repeat: no-repeat;
+        z-index: -1;
+      }
+
+      .wrapper {
+        background: rgba(255, 255, 255, 0.95);
+        width: 90%;
+        margin: 25px auto;
+        padding: 20px;
+        border-radius: 15px;
+        backdrop-filter: blur(4px);
+      }
+      .navbar {
+        display: flex;
+        justify-content: space-around;
+        padding: 15px 0;
+        background: white;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        align-items: center;
+      }
+      .nav-item {
+        cursor: pointer;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .nav-item.locked {
+        opacity: 0.6;
+        position: relative;
+      }
+      .nav-item.locked::after {
+        content: "🔒";
+        font-size: 12px;
+        margin-left: 3px;
+      }
+
+      /* premium button/icon */
+      .premium-btn {
+        background: linear-gradient(90deg, #ffb347, #ffcc33);
+        padding: 8px 12px;
+        border-radius: 999px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(255, 180, 71, 0.18);
+      }
+      .premium-badge {
+        background: #ffcc33;
+        color: #2b2b2b;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      .dashboard {
+        display: none;
+      }
+      .active {
+        display: block;
+      }
+
+      input,
+      button,
+      select {
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 7px;
+        border: 1px solid #aaa;
+      }
+      button {
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .todo-item {
+        width: 20%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 0;
+      }
+      .chart-container {
+        width: 100%;
+        height: 320px;
+      }
+
+      #celenganChart {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .table-resep {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      .table-resep th,
+      .table-resep td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        background: white;
+      }
+      .table-resep th {
+        background: #f4f4f4;
+        font-weight: bold;
+      }
+
+      .card-lokasi {
+        background: white;
+        padding: 15px;
+        margin-bottom: 12px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      input,
+      button,
+      select {
+        width: 50% 40%;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 8px;
+        border: 1px solid #bbb;
+        font-size: 14px;
+      }
+      button {
+        background: #4b92f5;
+        color: white;
+        font-weight: bold;
+        border: none;
+      }
+      .card-lokasi {
+        width: 30%;
+        background: white;
+        padding: 8px;
+        margin-bottom: 4px;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      }
+
+      .card-mood {
+        width: 50%;
+        background: white;
+        padding: 8px;
+        margin-top: 10px;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border-left: 4px solid #5095f5;
+        font-size: 14px;
+        line-height: 1.3;
+      }
+      .card-mood h4 {
+        margin-top: 0;
+        margin-bottom: 6px;
+        font-size: 16px;
+      }
+
+      /* Premium locked dashboard */
+      .locked-dashboard {
+        text-align: center;
+        padding: 40px 20px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+      }
+      .locked-dashboard h3 {
+        color: #5395f2;
+        margin-bottom: 15px;
+      }
+      .locked-dashboard p {
+        margin-bottom: 20px;
+        color: #666;
+      }
+      .locked-dashboard .premium-btn {
+        margin: 0 auto;
+        width: fit-content;
+      }
+
+      /* Subscription modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+      }
+      .modal {
+        background: white;
+        width: 450px;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      .plan {
+        border: 1px solid #e6e6e6;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .plan:hover {
+        border-color: #5d9bf1;
+        background-color: #f8faff;
+      }
+      .plan.selected {
+        border-color: #5d9bf1;
+        background-color: #f0f6ff;
+        box-shadow: 0 4px 12px rgba(58, 123, 213, 0.15);
+      }
+      .plan-popular {
+        position: relative;
+        border-color: #ffcc33;
+        background: linear-gradient(to right, #fff9e6, #fff);
+      }
+      .plan-popular::before {
+        content: "POPULAR";
+        position: absolute;
+        top: -10px;
+        right: 15px;
+        background: #ffcc33;
+        color: #2b2b2b;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: bold;
+      }
+      .plan-features {
+        font-size: 12px;
+        color: #666;
+        margin-top: 5px;
+        padding-left: 15px;
+      }
+      .plan-features li {
+        margin-bottom: 3px;
+      }
+      .payment-methods {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .method {
+        border: 1px solid #ddd;
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .method.selected {
+        border-color: #5d9bf1;
+        background-color: #f0f6ff;
+        box-shadow: 0 4px 8px rgba(58, 123, 213, 0.12);
+      }
+
+      .premium-features {
+        display: flex;
+        gap: 10px;
+        flex-direction: column;
+        margin-top: 10px;
+      }
+      .premium-unlock {
+        color: #2b7;
+        font-weight: 700;
+      }
+
+      .small {
+        font-size: 12px;
+        color: #666;
+      }
+      .hidden {
+        display: none;
+      }
+
+      /* NEW: Habit Progress Bar Styles */
+      .habit-progress-container {
+        margin-top: 20px;
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 20px;
+        background-color: #f0f0f0;
+        border-radius: 10px;
+        margin: 10px 0;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #4caf50, #8bc34a);
+        width: 0%;
+        border-radius: 10px;
+        transition: width 0.5s ease-in-out;
+        position: relative;
+      }
+
+      .progress-fill::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background-image: linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.2) 25%,
+          transparent 25%,
+          transparent 50%,
+          rgba(255, 255, 255, 0.2) 50%,
+          rgba(255, 255, 255, 0.2) 75%,
+          transparent 75%,
+          transparent
+        );
+        background-size: 20px 20px;
+        animation: move 2s linear infinite;
+      }
+
+      @keyframes move {
+        0% {
+          background-position: 0 0;
+        }
+        100% {
+          background-position: 20px 0;
+        }
+      }
+
+      .progress-text {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 5px;
+        font-size: 14px;
+        color: #555;
+      }
+
+      .progress-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .stat-box {
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 8px;
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      .stat-value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #287bff;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      .habit-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        margin: 8px 0;
+        background: #f8f9fa;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .habit-item:hover {
+        background: #e9ecef;
+      }
+
+      .habit-name {
+        flex-grow: 1;
+        margin-right: 10px;
+      }
+
+      .habit-actions {
+        display: flex;
+        gap: 5px;
+      }
+
+      .habit-check {
+        background: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 5px 10px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .habit-check:hover {
+        background: #388e3c;
+      }
+
+      .habit-check.checked {
+        background: #8bc34a;
+      }
+
+      .habit-delete {
+        background: #f44336;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 5px 10px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .habit-delete:hover {
+        background: #d32f2f;
+      }
+
+      .habit-streak {
+        font-size: 12px;
+        color: #666;
+        margin-left: 10px;
+      }
+
+      .habit-streak.high {
+        color: #4caf50;
+        font-weight: bold;
+      }
+
+      .habit-streak.medium {
+        color: #ff9800;
+      }
+
+      .habit-streak.low {
+        color: #f44336;
+      }
+
+      /* responsive tweaks */
+      @media (max-width: 600px) {
+        .modal {
+          width: 92%;
+        }
+        .navbar {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .progress-stats {
+          flex-direction: column;
+        }
+
+        .stat-box {
+          min-width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header">
+      <div class="header-content">
+        <img src="style/Icon.jpg" alt="Logo" class="logo-kawan" />
+        <div>
+          <h1>Website Kawan <span id="premiumBadgeArea"></span></h1>
+          <div class="header-text">
+            <p>Teman Setia Mahasiswa & Anak Kost</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrapper">
+      <div class="navbar">
+        <div class="nav-item" onclick="showDashboard('calendar')">
+          📅 Kalender Pintar
+        </div>
+        <div class="nav-item" onclick="showDashboard('todo')">
+          📝 To Do List
+        </div>
+        <div
+          class="nav-item locked"
+          id="navCelengan"
+          onclick="checkPremiumAccess('celengan')"
+        >
+          💰 Celengan Digital
+        </div>
+        <div
+          class="nav-item locked"
+          id="navHabit"
+          onclick="checkPremiumAccess('habit')"
+        >
+          🔥 Habit Tracker
+        </div>
+        <div
+          class="nav-item locked"
+          id="navResep"
+          onclick="checkPremiumAccess('resep')"
+        >
+          📖 Resep & Lokasi Belanjaan Murah
+        </div>
+
+        <!-- Premium CTA -->
+        <div
+          id="premiumCta"
+          class="premium-btn"
+          onclick="openSubscribe()"
+          title="Berlangganan Premium"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12 2l2.09 4.26L19 7.27l-3 2.92.71 4.13L12 12.77 7.29 14.32 8 10.18 5 7.27l4.91-.99L12 2z"
+              fill="#2b2b2b"
+            />
+          </svg>
+          <span>Premium</span>
+          <span class="premium-badge" id="premiumLabel">NEW</span>
+        </div>
+      </div>
+
+      <!-- DASHBOARDS -->
+      <div id="calendar" class="dashboard active"></div>
+
+      <div id="todo" class="dashboard">
+        <h2>📝 To Do List</h2>
+        <input
+          type="text"
+          id="todoInput"
+          placeholder="Tambahkan kegiatan hari ini..."
+        />
+        <button onclick="addTodo()">Tambah</button>
+        <div id="todoList"></div>
+      </div>
+
+      <div id="celengan" class="dashboard">
+        <div id="celenganLocked" class="locked-dashboard">
+          <h3>💰 Celengan Digital</h3>
+          <p>Fitur ini hanya tersedia untuk pengguna Premium</p>
+          <p>
+            Dapatkan akses ke fitur lengkap Celengan Digital dengan berlangganan
+          </p>
+          <div class="premium-btn" onclick="openSubscribe()">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 2l2.09 4.26L19 7.27l-3 2.92.71 4.13L12 12.77 7.29 14.32 8 10.18 5 7.27l4.91-.99L12 2z"
+                fill="#2b2b2b"
+              />
+            </svg>
+            <span>Berlangganan Premium</span>
+          </div>
+        </div>
+
+        <div id="celenganContent" class="hidden">
+          <h2>💰 Celengan Digital</h2>
+          <h3>Tambah Pemasukan</h3>
+          <input type="number" id="inSaldo" placeholder="Nominal pemasukan" />
+          <button onclick="addIncome()">Tambah</button>
+
+          <h3>Tambah Pengeluaran</h3>
+          <input
+            type="number"
+            id="outSaldo"
+            placeholder="Nominal pengeluaran"
+          />
+          <button onclick="addExpense()">Tambah</button>
+
+          <h3>Total Saldo: Rp <span id="totalSaldo">0</span></h3>
+
+          <div class="chart-container">
+            <canvas id="celenganChart"></canvas>
+          </div>
+
+          <div id="premiumFeatureCelengan">
+            <h4>📈 Fitur Premium: Laporan Bulanan & Ekspor CSV</h4>
+            <button onclick="exportCsv()">Ekspor CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="habit" class="dashboard">
+        <div id="habitLocked" class="locked-dashboard">
+          <h3>🔥 Habit Tracker</h3>
+          <p>Fitur ini hanya tersedia untuk pengguna Premium</p>
+          <p>
+            Dapatkan akses ke fitur lengkap Habit Tracker dengan berlangganan
+          </p>
+          <div class="premium-btn" onclick="openSubscribe()">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 2l2.09 4.26L19 7.27l-3 2.92.71 4.13L12 12.77 7.29 14.32 8 10.18 5 7.27l4.91-.99L12 2z"
+                fill="#2b2b2b"
+              />
+            </svg>
+            <span>Berlangganan Premium</span>
+          </div>
+        </div>
+
+        <div id="habitContent" class="hidden">
+          <h2>🔥 Habit Tracker</h2>
+
+          <h3>Profil Kepribadian</h3>
+          <select id="kepribadian">
+            <option value="">-- Pilih Kepribadian --</option>
+            <option value="introvert">Introvert</option>
+            <option value="ekstrovert">Ekstrovert</option>
+            <option value="ambivert">Ambivert</option>
+          </select>
+
+          <h3>Mood Hari Ini</h3>
+          <select id="mood">
+            <option value="">-- Pilih Mood --</option>
+            <option value="sedih">Sedih</option>
+            <option value="lelah">Lelah</option>
+            <option value="biasa">Biasa saja</option>
+            <option value="semangat">Semangat</option>
+          </select>
+
+          <button onclick="generateMoodBooster()">
+            Tampilkan Mood Booster
+          </button>
+
+          <h3>Hasil Analisis</h3>
+          <div id="hasilMood"></div>
+
+          <hr />
+
+          <h3>Tracker Kebiasaan</h3>
+          <input
+            type="text"
+            id="habitInput"
+            placeholder="Tambahkan kebiasaan..."
+          />
+          <button onclick="addHabit()">Tambah Habit</button>
+
+          <!-- NEW: Habit Progress Section -->
+          <div class="habit-progress-container">
+            <h3>📊 Progress Kebiasaan</h3>
+
+            <div class="progress-bar">
+              <div class="progress-fill" id="overallProgress"></div>
+            </div>
+            <div class="progress-text">
+              <span>Progress Keseluruhan</span>
+              <span id="progressPercentage">0%</span>
+            </div>
+
+            <div class="progress-stats">
+              <div class="stat-box">
+                <div class="stat-value" id="totalHabits">0</div>
+                <div class="stat-label">Total Habit</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="completedToday">0</div>
+                <div class="stat-label">Selesai Hari Ini</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="completionRate">0%</div>
+                <div class="stat-label">Tingkat Penyelesaian</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="currentStreak">0</div>
+                <div class="stat-label">Streak Saat Ini</div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Daftar Kebiasaan</h3>
+          <div id="habitList"></div>
+
+          <div id="premiumFeatureHabit">
+            <h4>
+              ⭐ Fitur Premium: Statistik Kebiasaan 30 Hari & Pengingat Via
+              Email
+            </h4>
+          </div>
+        </div>
+      </div>
+
+      <div id="resep" class="dashboard">
+        <div id="resepLocked" class="locked-dashboard">
+          <h3>🍜 Resep & Lokasi Belanjaan Murah</h3>
+          <p>Fitur ini hanya tersedia untuk pengguna Premium</p>
+          <p>
+            Dapatkan akses ke fitur lengkap Resep & Lokasi Belanjaan Murah
+            dengan berlangganan
+          </p>
+          <div class="premium-btn" onclick="openSubscribe()">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 2l2.09 4.26L19 7.27l-3 2.92.71 4.13L12 12.77 7.29 14.32 8 10.18 5 7.27l4.91-.99L12 2z"
+                fill="#2b2b2b"
+              />
+            </svg>
+            <span>Berlangganan Premium</span>
+          </div>
+        </div>
+
+        <div id="resepContent" class="hidden">
+          <h2>🍜 Rekomendasi Resep Anak Kost</h2>
+
+          <h3>Budget Maksimal</h3>
+          <input type="number" id="budgetMaks" placeholder="Contoh: 15000" />
+          <button onclick="filterResepBudget()">Cari Resep</button>
+
+          <h3>Resep yang Cocok</h3>
+          <table class="table-resep">
+            <thead>
+              <tr>
+                <th>Nama Resep</th>
+                <th>Harga</th>
+              </tr>
+            </thead>
+            <tbody id="hasilResep"></tbody>
+          </table>
+
+          <hr />
+
+          <h3>📌 Lokasi Perbelanjaan Murah Terdekat</h3>
+          <p>Klik untuk membuka peta:</p>
+
+          <div class="card-lokasi">
+            <a href="https://www.google.com/maps/search/warung+murah+dekat+sini"
+              >Warung Terdekat</a
+            >
+          </div>
+          <div class="card-lokasi">
+            <a href="https://www.google.com/maps/search/sembako+murah"
+              >Toko Sembako Terdekat</a
+            >
+          </div>
+          <div class="card-lokasi">
+            <a href="https://www.google.com/maps/search/pasar+terdekat"
+              >Pasar Terdekat</a
+            >
+          </div>
+
+          <div id="premiumFeatureResep">
+            <h4>🍽️ Fitur Premium: Resep Eksklusif & Belanja Otomatis</h4>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBSCRIPTION MODAL -->
+      <div id="modalBackdrop" class="modal-backdrop">
+        <div
+          class="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="subscribeTitle"
+        >
+          <h3 id="subscribeTitle">Berlangganan Premium</h3>
+          <p class="small">
+            Dapatkan fitur tambahan: laporan, statistik kebiasaan, resep
+            eksklusif, dan bebas iklan.
+          </p>
+
+          <!-- Paket 29.999 - Mingguan -->
+          <div class="plan" data-plan="weekly" onclick="selectPlan('weekly')">
+            <label>
+              <input type="radio" name="plan" value="weekly" />
+              <strong>Bulanan</strong> - Rp 29.999 / bulan
+            </label>
+            <ul class="plan-features">
+              <li>Akses semua fitur premium selama 30 hari</li>
+              <li>Cocok untuk mencoba beberapa fitur selama 7 hari</li>
+            </ul>
+          </div>
+
+          <!-- Paket 49.999 - Bulanan -->
+          <div
+            class="plan selected plan-popular"
+            data-plan="monthly"
+            onclick="selectPlan('monthly')"
+          >
+            <label>
+              <input type="radio" name="plan" value="monthly" checked />
+              <strong>6 Bulan</strong> - Rp 149.999 / 6 bulan
+            </label>
+            <ul class="plan-features">
+              <li>Akses semua fitur premium selama 180 hari</li>
+              <li>Laporan detail dan statistik lengkap</li>
+              <li>Pengingat email untuk habit tracker</li>
+            </ul>
+          </div>
+
+          <!-- Paket 349.999 - Tahunan -->
+          <div class="plan" data-plan="yearly" onclick="selectPlan('yearly')">
+            <label>
+              <input type="radio" name="plan" value="yearly" />
+              <strong>Tahunan</strong> - Rp 299.999 / tahun
+            </label>
+            <ul class="plan-features">
+              <li>Hemat 17% dibanding bulanan</li>
+              <li>Akses 1 tahun penuh</li>
+              <li>Fitur prioritas dan dukungan premium</li>
+              <li>Update fitur eksklusif</li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="small">Pilih metode pembayaran:</p>
+            <div class="payment-methods" id="paymentMethods">
+              <div class="method selected" data-method="card">
+                Kartu Debit/Kredit
+              </div>
+              <div class="method" data-method="qris">QRIS (OVO/DANA/GoPay)</div>
+              <div class="method" data-method="bank">Transfer Bank</div>
+            </div>
+          </div>
+
+          <div id="paymentArea" style="margin-top: 10px">
+            <!-- dynamic area: card form / qris / bank instructions -->
+            <div id="cardForm">
+              <p class="small">
+                Kartu (form simulasi). Untuk produksi: panggil backend untuk
+                membuat sesi pembayaran (Stripe/PayPal).
+              </p>
+              <input
+                type="text"
+                id="cardName"
+                placeholder="Nama pada kartu"
+                style="width: 100%"
+              />
+              <input
+                type="text"
+                id="cardNumber"
+                placeholder="Nomor kartu (simulasi)"
+                style="width: 100%; margin-top: 8px"
+              />
+              <div style="display: flex; gap: 8px; margin-top: 8px">
+                <input type="text" id="cardExp" placeholder="MM/YY" /><input
+                  type="text"
+                  id="cardCvc"
+                  placeholder="CVC"
+                />
+              </div>
+              <button style="margin-top: 12px" onclick="processPayment()">
+                Bayar Sekarang
+              </button>
+            </div>
+
+            <div id="qrisArea" class="hidden">
+              <p class="small">
+                Scan QR di bawah dengan aplikasi dompet digital Anda. (Simulasi)
+              </p>
+              <div style="display: flex; gap: 8px; align-items: center">
+                <div
+                  style="
+                    width: 120px;
+                    height: 120px;
+                    background: #f4f4f4;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 8px;
+                  "
+                >
+                  QR
+                </div>
+                <div>
+                  <p class="small">
+                    Nominal sesuai pilihan paket. Setelah transfer, klik "Saya
+                    Sudah Bayar" untuk memverifikasi.
+                  </p>
+                  <button onclick="confirmManualPayment()">
+                    Saya Sudah Bayar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="bankArea" class="hidden">
+              <p class="small">Transfer ke:</p>
+              <p>
+                <b>Bank ABC</b><br />No. Rek: <b>123-456-789</b><br />Atas Nama:
+                <b>Website Kawan</b>
+              </p>
+              <p class="small">
+                Setelah transfer, upload bukti atau klik "Saya Sudah Bayar".
+              </p>
+              <button onclick="confirmManualPayment()">Saya Sudah Bayar</button>
+            </div>
+          </div>
+
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-top: 12px;
+              align-items: center;
+            "
+          >
+            <small class="small"
+              >Keamanan: pembayaran melalui provider resmi
+              direkomendasikan.</small
+            >
+            <div>
+              <button
+                onclick="closeSubscribe()"
+                style="
+                  background: #eee;
+                  color: #333;
+                  padding: 8px 10px;
+                  border-radius: 8px;
+                  margin-right: 8px;
+                "
+              >
+                Batal
+              </button>
+              <button
+                onclick="processPayment('simulate')"
+                style="
+                  background: #3a7bd5;
+                  color: #fff;
+                  padding: 8px 12px;
+                  border-radius: 8px;
+                "
+              >
+                Bayar (Simulasi)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* SWITCH */
+      function showDashboard(id) {
+        document
+          .querySelectorAll(".dashboard")
+          .forEach((d) => d.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+      }
+
+      // Check if user has premium access before showing dashboard
+      function checkPremiumAccess(id) {
+        const isPremium = localStorage.getItem("kawan_isPremium") === "true";
+
+        if (
+          !isPremium &&
+          (id === "celengan" || id === "habit" || id === "resep")
+        ) {
+          // Show the locked dashboard
+          showDashboard(id);
+          return;
+        }
+
+        // If premium or not a premium feature, show normally
+        showDashboard(id);
+      }
+
+      /* KALENDER */
+      document.addEventListener("DOMContentLoaded", function () {
+        const calendarEl = document.getElementById("calendar");
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: "dayGridMonth",
+          selectable: true,
+          select: function (info) {
+            const title = prompt("Nama kegiatan:");
+            if (title) {
+              calendar.addEvent({
+                title,
+                start: info.startStr,
+                end: info.endStr,
+              });
+            }
+          },
+        });
+        calendar.render();
+      });
+
+      /* TO DO */
+      function addTodo() {
+        let val = document.getElementById("todoInput").value;
+        if (!val) return;
+        let c = document.createElement("div");
+        c.className = "todo-item";
+        c.innerHTML = `<input type='checkbox'><span>${val}</span><button onclick='this.parentElement.remove()'>❌</button>`;
+        document.getElementById("todoList").appendChild(c);
+        document.getElementById("todoInput").value = "";
+      }
+
+      /* CELENGAN */
+      let income = 0,
+        expense = 0;
+      const ctx = document.getElementById("celenganChart");
+      let chart = new Chart(ctx, {
+        data: {
+          labels: ["Pemasukan", "Pengeluaran"],
+          datasets: [
+            { type: "bar", label: "Total", data: [0, 0], borderWidth: 2 },
+            {
+              type: "line",
+              label: "Tren",
+              data: [0, 0],
+              borderWidth: 3,
+              tension: 0.3,
+            },
+          ],
+        },
+        options: {
+          plugins: { legend: { position: "top" } },
+          scales: { y: { beginAtZero: true } },
+        },
+      });
+      function updateChart() {
+        chart.data.datasets[0].data = [income, expense];
+        chart.data.datasets[1].data = [income, expense];
+        chart.update();
+      }
+      function addIncome() {
+        let v = Number(document.getElementById("inSaldo").value);
+        if (v > 0) income += v;
+        document.getElementById("inSaldo").value = "";
+        updateTotal();
+        updateChart();
+        saveCelengan();
+      }
+      function addExpense() {
+        let v = Number(document.getElementById("outSaldo").value);
+        if (v > 0) expense += v;
+        document.getElementById("outSaldo").value = "";
+        updateTotal();
+        updateChart();
+        saveCelengan();
+      }
+      function updateTotal() {
+        document.getElementById("totalSaldo").innerText = income - expense;
+      }
+
+      /* HABIT + MOOD */
+      // NEW: Habit tracking system
+      let habits = [];
+      let habitIdCounter = 0;
+
+      function addHabit() {
+        let val = document.getElementById("habitInput").value.trim();
+        if (!val) return;
+
+        const habit = {
+          id: habitIdCounter++,
+          name: val,
+          completed: false,
+          streak: 0,
+          lastCompleted: null,
+        };
+
+        habits.push(habit);
+        document.getElementById("habitInput").value = "";
+        saveHabits();
+        renderHabits();
+        updateHabitStats();
+      }
+
+      function toggleHabit(id) {
+        const habit = habits.find((h) => h.id === id);
+        if (!habit) return;
+
+        const today = new Date().toDateString();
+
+        if (habit.completed && habit.lastCompleted === today) {
+          // Uncheck if already completed today
+          habit.completed = false;
+          habit.streak = Math.max(0, habit.streak - 1);
+        } else {
+          // Check habit
+          habit.completed = true;
+          habit.lastCompleted = today;
+
+          // Update streak
+          const yesterday = new Date();
+          yesterday.setDate(yesterday.getDate() - 1);
+          const yesterdayStr = yesterday.toDateString();
+
+          if (habit.lastCompleted === yesterdayStr) {
+            habit.streak += 1;
+          } else if (habit.lastCompleted !== today) {
+            habit.streak = 1;
+          }
+        }
+
+        saveHabits();
+        renderHabits();
+        updateHabitStats();
+      }
+
+      function deleteHabit(id) {
+        habits = habits.filter((h) => h.id !== id);
+        saveHabits();
+        renderHabits();
+        updateHabitStats();
+      }
+
+      function renderHabits() {
+        const habitList = document.getElementById("habitList");
+        habitList.innerHTML = "";
+
+        habits.forEach((habit) => {
+          const habitItem = document.createElement("div");
+          habitItem.className = "habit-item";
+
+          const streakClass =
+            habit.streak >= 7 ? "high" : habit.streak >= 3 ? "medium" : "low";
+
+          habitItem.innerHTML = `
+            <div class="habit-name">${habit.name}</div>
+            <span class="habit-streak ${streakClass}">${
+            habit.streak
+          } hari</span>
+            <div class="habit-actions">
+              <button class="habit-check ${habit.completed ? "checked" : ""}" 
+                      onclick="toggleHabit(${habit.id})">
+                ${habit.completed ? "✓" : "✓"}
+              </button>
+              <button class="habit-delete" onclick="deleteHabit(${
+                habit.id
+              })">✕</button>
+            </div>
+          `;
+
+          habitList.appendChild(habitItem);
+        });
+      }
+
+      function updateHabitStats() {
+        const totalHabits = habits.length;
+        const completedToday = habits.filter((h) => h.completed).length;
+        const completionRate =
+          totalHabits > 0
+            ? Math.round((completedToday / totalHabits) * 100)
+            : 0;
+
+        // Calculate current streak (longest streak among all habits)
+        const currentStreak =
+          habits.length > 0 ? Math.max(...habits.map((h) => h.streak)) : 0;
+
+        // Update progress bar
+        const progressFill = document.getElementById("overallProgress");
+        const progressPercentage =
+          document.getElementById("progressPercentage");
+
+        progressFill.style.width = `${completionRate}%`;
+        progressPercentage.textContent = `${completionRate}%`;
+
+        // Update stats
+        document.getElementById("totalHabits").textContent = totalHabits;
+        document.getElementById("completedToday").textContent = completedToday;
+        document.getElementById(
+          "completionRate"
+        ).textContent = `${completionRate}%`;
+        document.getElementById("currentStreak").textContent = currentStreak;
+      }
+
+      function saveHabits() {
+        localStorage.setItem("kawan_habits", JSON.stringify(habits));
+        localStorage.setItem("kawan_habitIdCounter", habitIdCounter);
+      }
+
+      function loadHabits() {
+        const savedHabits = localStorage.getItem("kawan_habits");
+        const savedCounter = localStorage.getItem("kawan_habitIdCounter");
+
+        if (savedHabits) {
+          habits = JSON.parse(savedHabits);
+        }
+
+        if (savedCounter) {
+          habitIdCounter = parseInt(savedCounter);
+        }
+
+        renderHabits();
+        updateHabitStats();
+      }
+
+      function generateMoodBooster() {
+        const k = document.getElementById("kepribadian").value;
+        const m = document.getElementById("mood").value;
+        const out = document.getElementById("hasilMood");
+        if (!k || !m) {
+          out.innerHTML =
+            "<p style='color:red;'>Pilih kepribadian & mood terlebih dahulu.</p>";
+          return;
+        }
+        let analisis = "",
+          booster = "";
+        if (m === "sedih")
+          analisis =
+            "Kamu sedang butuh perhatian dan suasana yang menenangkan.";
+        else if (m === "lelah")
+          analisis = "Tubuh dan pikiranmu butuh istirahat lebih.";
+        else if (m === "biasa")
+          analisis =
+            "Kondisimu stabil, ini waktu yang pas buat produktif ringan.";
+        else
+          analisis =
+            "Energi kamu sedang tinggi! Manfaatkan buat tugas penting.";
+        if (k === "introvert")
+          booster = {
+            sedih: "Coba dengerin musik mellow & journaling.",
+            lelah: "Netflix + selimut adalah kombinasi terbaik.",
+            biasa: "Rapikan kamar agar mood naik.",
+            semangat: "Kerjakan hal penting sebelum energi habis!",
+          };
+        if (k === "ekstrovert")
+          booster = {
+            sedih: "Telepon teman dekat atau nongkrong.",
+            lelah: "Ketemu orang yang bikin ketawa bisa naikin energi.",
+            biasa: "Ngobrol atau aktivitas fisik.",
+            semangat: "Ajak teman kolaborasi tugas!",
+          };
+        if (k === "ambivert")
+          booster = {
+            sedih: "Waktu sendiri dulu, lalu ngobrol.",
+            lelah: "Istirahat + musik favorit.",
+            biasa: "Waktu ideal menyelesaikan hal kecil.",
+            semangat: "Gunakan momentum buat habit baru!",
+          };
+        out.innerHTML = `<div class='card-mood'><h4>Hasil Mood Booster : </h4><p><b>Analisis Mood :</b> ${analisis}</p><p><b>Saran :</b> ${booster[m]}</p></div>`;
+      }
+
+      /* RESEP */
+      const resepMurah = [
+        { nama: "Mie Telur Tumis Sayur", harga: 8000 },
+        { nama: "Nasi Telur Kecap", harga: 6000 },
+        { nama: "Tumis Sosis Nugget", harga: 12000 },
+        { nama: "Ayam Suwir Ekonomis", harga: 15000 },
+        { nama: "Kentang Balado Simple", harga: 9000 },
+        { nama: "Oseng Tahu Tempe", harga: 7000 },
+        { nama: "Nasi Goreng Anak Kost", harga: 10000 },
+        { nama: "Sayur Sop Hemat", harga: 8000 },
+      ];
+      function filterResepBudget() {
+        let budget = Number(document.getElementById("budgetMaks").value);
+        let tbody = document.getElementById("hasilResep");
+        tbody.innerHTML = "";
+        if (budget <= 0) return;
+        let cocok = resepMurah.filter((r) => r.harga <= budget);
+        if (cocok.length === 0) {
+          tbody.innerHTML =
+            "<tr><td colspan='2'>Tidak ada resep dalam budget ini 😥</td></tr>";
+          return;
+        }
+        cocok.forEach((r) => {
+          let row = document.createElement("tr");
+          row.innerHTML = `<td>${r.nama}</td><td>Rp ${r.harga.toLocaleString(
+            "id-ID"
+          )}</td>`;
+          tbody.appendChild(row);
+        });
+      }
+
+      /* PREMIUM SYSTEM (client-side simulation) */
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const paymentMethods = document.getElementById("paymentMethods");
+      const methods = document.querySelectorAll(".method");
+      let selectedMethod = "card";
+      let selectedPlan = "monthly"; // Default plan
+
+      // Plan selection
+      function selectPlan(plan) {
+        document
+          .querySelectorAll(".plan")
+          .forEach((p) => p.classList.remove("selected"));
+        document
+          .querySelector(`.plan[data-plan="${plan}"]`)
+          .classList.add("selected");
+        selectedPlan = plan;
+
+        // Update radio button
+        document.querySelector(
+          `input[name="plan"][value="${plan}"]`
+        ).checked = true;
+      }
+
+      paymentMethods.addEventListener("click", (e) => {
+        const m = e.target.closest(".method");
+        if (!m) return;
+        methods.forEach((x) => x.classList.remove("selected"));
+        m.classList.add("selected");
+        selectedMethod = m.dataset.method;
+        renderPaymentArea();
+      });
+
+      function openSubscribe() {
+        modalBackdrop.style.display = "flex";
+      }
+      function closeSubscribe() {
+        modalBackdrop.style.display = "none";
+      }
+
+      function renderPaymentArea() {
+        document.getElementById("cardForm").classList.add("hidden");
+        document.getElementById("qrisArea").classList.add("hidden");
+        document.getElementById("bankArea").classList.add("hidden");
+        if (selectedMethod === "card")
+          document.getElementById("cardForm").classList.remove("hidden");
+        if (selectedMethod === "qris")
+          document.getElementById("qrisArea").classList.remove("hidden");
+        if (selectedMethod === "bank")
+          document.getElementById("bankArea").classList.remove("hidden");
+      }
+      renderPaymentArea();
+
+      function processPayment(simulate) {
+        // Determine selected plan and amount
+        const planAmounts = {
+          weekly: 29999,
+          monthly: 149999,
+          yearly: 299999,
+        };
+
+        const amount = planAmounts[selectedPlan];
+        const planNames = {
+          weekly: "Bulanan",
+          monthly: "6 Bulan",
+          yearly: "Tahunan",
+        };
+
+        // In production: call backend to create a session with real payment provider and redirect.
+        // Here: simulate instant success when user clicks "Bayar"
+        if (simulate === "simulate" || selectedMethod === "card") {
+          // perform basic validation for card form fields if card selected
+          if (selectedMethod === "card") {
+            const name = document.getElementById("cardName").value.trim();
+            const num = document.getElementById("cardNumber").value.trim();
+            if (!name || !num) {
+              alert("Lengkapi data kartu (simulasi).");
+              return;
+            }
+          }
+          // simulate success
+          setTimeout(() => {
+            grantPremium(selectedPlan);
+            alert(
+              `Pembayaran berhasil (simulasi)! Paket ${
+                planNames[selectedPlan]
+              } sebesar Rp ${amount.toLocaleString(
+                "id-ID"
+              )} telah diaktifkan. Terima kasih!`
+            );
+            closeSubscribe();
+          }, 800);
+          return;
+        }
+        // For manual methods: show next steps
+        alert(
+          `Gunakan instruksi di modal untuk menyelesaikan pembayaran paket ${
+            planNames[selectedPlan]
+          } sebesar Rp ${amount.toLocaleString(
+            "id-ID"
+          )}, lalu konfirmasi pembayaran manual.`
+        );
+      }
+
+      function confirmManualPayment() {
+        const planAmounts = {
+          weekly: 29999,
+          monthly: 149999,
+          yearly: 299999,
+        };
+        const planNames = {
+          weekly: "Bulanan",
+          monthly: "6 Bulan",
+          yearly: "Tahunan",
+        };
+        const amount = planAmounts[selectedPlan];
+
+        // in production, send evidence to backend for verification
+        // simulate verification delay
+        setTimeout(() => {
+          grantPremium(selectedPlan);
+          alert(
+            `Pembayaran terverifikasi (simulasi)! Paket ${
+              planNames[selectedPlan]
+            } sebesar Rp ${amount.toLocaleString(
+              "id-ID"
+            )} telah diaktifkan. Anda sekarang Premium.`
+          );
+          closeSubscribe();
+        }, 1200);
+      }
+
+      function grantPremium(plan) {
+        localStorage.setItem("kawan_isPremium", "true");
+        localStorage.setItem("kawan_plan", plan);
+        localStorage.setItem(
+          "kawan_premiumUntil",
+          calculatePremiumExpiry(plan)
+        );
+        applyPremiumUI();
+      }
+
+      function calculatePremiumExpiry(plan) {
+        const now = new Date();
+        let expiry = new Date();
+
+        switch (plan) {
+          case "weekly":
+            expiry.setDate(now.getDate() + 7);
+            break;
+          case "monthly":
+            expiry.setMonth(now.getMonth() + 1);
+            break;
+          case "yearly":
+            expiry.setFullYear(now.getFullYear() + 1);
+            break;
+          default:
+            expiry.setMonth(now.getMonth() + 1);
+        }
+
+        return expiry.toISOString();
+      }
+
+      function checkPremiumStatus() {
+        const isPremium = localStorage.getItem("kawan_isPremium") === "true";
+        if (!isPremium) return false;
+
+        const premiumUntil = localStorage.getItem("kawan_premiumUntil");
+        if (!premiumUntil) return true; // Legacy premium users
+
+        const now = new Date();
+        const expiry = new Date(premiumUntil);
+
+        if (now > expiry) {
+          localStorage.setItem("kawan_isPremium", "false");
+          return false;
+        }
+
+        return true;
+      }
+
+      function applyPremiumUI() {
+        const isPremium = checkPremiumStatus();
+        const badgeArea = document.getElementById("premiumBadgeArea");
+        const premiumLabel = document.getElementById("premiumLabel");
+
+        if (isPremium) {
+          const plan = localStorage.getItem("kawan_plan") || "monthly";
+          const planNames = {
+            weekly: "Bulanan",
+            monthly: "6 Bulan",
+            yearly: "Tahunan",
+          };
+
+          // reveal premium features
+          document.getElementById("premiumCta").style.display = "none";
+          badgeArea.innerHTML = `<span class="premium-badge">PREMIUM ${planNames[
+            plan
+          ].toUpperCase()}</span>`;
+          premiumLabel.innerText = "Your Plan";
+
+          // Unlock premium features
+          document.getElementById("navCelengan").classList.remove("locked");
+          document.getElementById("navHabit").classList.remove("locked");
+          document.getElementById("navResep").classList.remove("locked");
+
+          // Show premium content
+          document.getElementById("celenganContent").classList.remove("hidden");
+          document.getElementById("celenganLocked").classList.add("hidden");
+
+          document.getElementById("habitContent").classList.remove("hidden");
+          document.getElementById("habitLocked").classList.add("hidden");
+
+          document.getElementById("resepContent").classList.remove("hidden");
+          document.getElementById("resepLocked").classList.add("hidden");
+        } else {
+          // Hide premium features
+          badgeArea.innerHTML = "";
+          premiumLabel.innerText = "NEW";
+
+          // Lock premium features
+          document.getElementById("navCelengan").classList.add("locked");
+          document.getElementById("navHabit").classList.add("locked");
+          document.getElementById("navResep").classList.add("locked");
+
+          // Show locked content
+          document.getElementById("celenganContent").classList.add("hidden");
+          document.getElementById("celenganLocked").classList.remove("hidden");
+
+          document.getElementById("habitContent").classList.add("hidden");
+          document.getElementById("habitLocked").classList.remove("hidden");
+
+          document.getElementById("resepContent").classList.add("hidden");
+          document.getElementById("resepLocked").classList.remove("hidden");
+
+          document.getElementById("premiumCta").style.display = "flex";
+        }
+      }
+
+      // Persistence for celengan (basic)
+      function saveCelengan() {
+        localStorage.setItem("kawan_income", income);
+        localStorage.setItem("kawan_expense", expense);
+      }
+      function loadCelengan() {
+        const inc = Number(localStorage.getItem("kawan_income") || 0);
+        const exp = Number(localStorage.getItem("kawan_expense") || 0);
+        income = inc;
+        expense = exp;
+        updateTotal();
+        updateChart();
+      }
+
+      function exportCsv() {
+        // premium feature: build csv and download
+        const rows = [
+          ["Tipe", "Jumlah"],
+          ["Pemasukan", income],
+          ["Pengeluaran", expense],
+        ];
+        let csvContent = rows.map((e) => e.join(",")).join("\n");
+        const blob = new Blob([csvContent], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "laporan_celengan.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      // load saved state
+      function init() {
+        applyPremiumUI();
+        loadCelengan();
+        loadHabits();
+      }
+      init();
+
+      // small helpers for manual testing
+      window.processPayment = processPayment;
+      window.confirmManualPayment = confirmManualPayment;
+      window.openSubscribe = openSubscribe;
+      window.closeSubscribe = closeSubscribe;
+      window.grantPremium = grantPremium;
+      window.checkPremiumAccess = checkPremiumAccess;
+      window.selectPlan = selectPlan;
+      window.toggleHabit = toggleHabit;
+      window.deleteHabit = deleteHabit;
+    </script>
+  </body>
+</html>
